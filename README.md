@@ -5,7 +5,7 @@ Zero-dependency Atmospheric Dark Editorial website for **Obscura Studios** — a
 ## Highlights
 - **Camera Obscura Aesthetic:** Deep obsidian canvas (`#050507`), interactive aperture light-beam hero, editorial `Instrument Serif` + `Inter` + `JetBrains Mono` typography, and rAF-gated spotlight cards.
 - **120fps Motion Pipeline:** Frame-rate-independent exponential-damped smooth scrolling, compositor-thread scroll progress & hero depth parallax, gliding navigation dot, and staggered card reveals with automatic `will-change` cleanup.
-- **Filterable Selected Works:** Showcases **Workspace** ([workspacecoding.vercel.app](https://workspacecoding.vercel.app/)), **Nexus IDE**, **L.O.S.T.**, and **Spiral Neural Network Engine** across `All`, `DevTools & AI`, and `Games & Labs`.
+- **Filterable Selected Works:** Showcases **Workspace** ([workspacecoding.vercel.app](https://workspacecoding.vercel.app/)) and **L.O.S.T.** across `All`, `Productivity & AI`, and `Games`.
 - **Easy-to-Edit Team Roster:** Update teammate names, handles, roles, and links directly in `STUDIO_TEAM` at the top of `app.js`.
 
 ## Local Preview & Hosting

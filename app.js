@@ -568,37 +568,6 @@
       labCtx.beginPath();
       labCtx.ellipse(lw * 0.5, lh * 0.5 + 88, 130, 26, 0, 0, Math.PI * 2);
       labCtx.stroke();
-    } else if (labState.mode === 'ailabs') {
-      /* Spiral Neural Network Topology Visualization */
-      var nodes = 34;
-      var cx = lw * 0.5, cy = lh * 0.5;
-      var pts = [];
-      for (var n = 0; n < nodes; n += 1) {
-        var frac = n / nodes;
-        var a = frac * Math.PI * 5.2 + (reduceMotion ? 0 : t * 0.35);
-        var rad = 22 + frac * Math.min(lw, lh) * 0.36;
-        pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad, frac]);
-      }
-      labCtx.strokeStyle = 'rgba(' + pal.b + ', 0.25)';
-      labCtx.lineWidth = 1.2;
-      labCtx.beginPath();
-      pts.forEach(function (p, idx) {
-        if (idx === 0) labCtx.moveTo(p[0], p[1]);
-        else labCtx.lineTo(p[0], p[1]);
-      });
-      labCtx.stroke();
-
-      pts.forEach(function (p, idx) {
-        var pulse = Math.max(0, 1 - Math.abs(idx / nodes - labState.pulsePhase) * 6);
-        labCtx.fillStyle = pulse > 0.2 ? '#ffffff' : 'rgba(' + pal.a + ', 0.85)';
-        labCtx.beginPath();
-        labCtx.arc(p[0], p[1], 3.2 + pulse * 4.5, 0, Math.PI * 2);
-        labCtx.fill();
-      });
-      if (!reduceMotion && labState.pulsePhase > 0) {
-        labState.pulsePhase += 0.025;
-        if (labState.pulsePhase > 1.2) labState.pulsePhase = 0;
-      }
     }
   }
 
@@ -630,7 +599,7 @@
       resizeLab();
       renderLabFrame(performance.now());
       if (labState.visible && !labRaf && !reduceMotion) labRaf = requestAnimationFrame(loopLab);
-    } else if (labState.mode === 'productivity') {
+    } else {
       labCanvas.hidden = true;
       labCodePane.hidden = false;
       labStatus.textContent = 'WORKSPACE · 3/3 SYNCED';
@@ -643,20 +612,6 @@
       inspLog.innerHTML = labState.aiPatched
         ? '&gt; Local AI (Host Shared · $0 cost): BOM fix applied<br>&gt; Checkpoint #01 saved · PASS 22/22 cyberproof tests'
         : '&gt; Room #workspace-core active (3/3 peers online)<br>&gt; Click "Run Local AI Auto-Fix" to preview live sync';
-    } else {
-      labCanvas.hidden = false;
-      labCodePane.hidden = true;
-      labStatus.textContent = 'SPIRAL NET · 34 NODES';
-      inspKicker.textContent = 'OBSCURA AI LABS';
-      inspTitle.textContent = 'Spiral Neural Network Engine';
-      inspDesc.textContent = 'Fire a forward-pass activation wave across a custom non-standard spiral topology and watch node weights illuminate in real time.';
-      labControls.innerHTML = ''
-        + '<button type="button" class="ctrl-btn active" data-act="pulse">Fire Forward Pass Pulse</button>'
-        + '<a class="ctrl-btn" href="https://github.com/BlulightningXD/SpiralNeuralNetworkEngine" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>';
-      inspLog.innerHTML = '&gt; topology: logarithmic_spiral (34 nodes)<br>&gt; status: ' + (labState.pulsePhase > 0 ? 'Forward activation propagating...' : 'Idle — click Fire Forward Pass Pulse');
-      resizeLab();
-      renderLabFrame(performance.now());
-      if (labState.visible && !labRaf && !reduceMotion) labRaf = requestAnimationFrame(loopLab);
     }
   }
 
