@@ -9,33 +9,25 @@
     {
       initials: 'B',
       name: 'BlulightningXD',
-      role: 'Founder · Systems & AI',
-      bio: 'Builds multiuser collaboration engines, local-first AI architectures, and cross-platform developer tools.',
+      role: 'Game Dev',
+      bio: 'Builds atmospheric game mechanics, interactive worlds, and real-time engine experiences for Obscura Studios.',
       handle: '@BlulightningXD',
       url: 'https://github.com/BlulightningXD'
     },
     {
       initials: 'S',
       name: 'SniperScript',
-      role: 'Co-Founder · Tooling Lead',
-      bio: 'Leads VS Code extension engineering, Cyberproof sync protocols, and seamless release tooling.',
+      role: 'Systems & AI',
+      bio: 'Architects multiuser sync systems, Shared Local AI pipelines, and VS Code developer tooling.',
       handle: '@SniperScript',
       url: 'https://github.com/SniperScript/workspace-gc-vscode'
     },
     {
-      initials: 'G',
-      name: 'Game Systems Lead',
-      role: 'Game Dev · L.O.S.T.',
-      bio: 'Designs moody lighting, tactile game feel, and original atmospheric mechanics for Obscura worlds.',
-      handle: 'Editable Roster Slot',
-      url: '#contact'
-    },
-    {
       initials: 'D',
-      name: 'Visuals & Motion',
-      role: 'Design Systems · Shaders',
-      bio: 'Crafts dark-glass product interfaces, real-time shaders, and 120fps interactive experiences.',
-      handle: 'Editable Roster Slot',
+      name: 'DareConduit',
+      role: 'Tester & Indie Game Environment Engineer',
+      bio: 'Leads playtesting, QA verification, and atmospheric indie game environment engineering.',
+      handle: '@DareConduit',
       url: '#contact'
     }
   ];
