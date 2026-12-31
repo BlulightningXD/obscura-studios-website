@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="aperture" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#2a241c"/>
+      <stop offset="45%" stop-color="#0d0d12"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#aperture)"/>
+  <circle cx="600" cy="175" r="50" fill="none" stroke="#f7f5f0" stroke-width="2.8"/>
+  <circle cx="585" cy="175" r="31" fill="none" stroke="#f7f5f0" stroke-width="1.6" opacity="0.45"/>
+  <circle cx="570" cy="175" r="6" fill="#f5d7a0"/>
+  <text x="600" y="290" fill="#9494a0" font-family="Consolas, monospace" font-size="18" letter-spacing="6" text-anchor="middle">OBSCURA STUDIOS</text>
+  <text x="600" y="378" fill="#f7f5f0" font-family="Georgia, serif" font-size="76" font-style="italic" text-anchor="middle">Crafted in Shadow, Built for Light.</text>
+  <text x="600" y="452" fill="#a8a8b4" font-family="Inter, Segoe UI, sans-serif" font-size="24" text-anchor="middle">Indie Software · Shared Local AI · Atmospheric Games</text>
+</svg>

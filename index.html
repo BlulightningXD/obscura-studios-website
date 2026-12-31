@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obscura Studios — Indie Software, AI &amp; Game Studio</title>
+  <meta name="description" content="Obscura Studios is an independent software, AI, and game studio crafting multiuser developer tools like Workspace and Nexus IDE alongside atmospheric worlds like L.O.S.T.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050507">
+  <link rel="canonical" href="https://github.com/BlulightningXD/obscura-studios-website">
+
+  <!-- Open Graph & Twitter Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Obscura Studios — Crafted in Shadow, Built for the Light">
+  <meta property="og:description" content="Indie Software, Shared Local AI &amp; Atmospheric Games — creators of Workspace for VS Code, Nexus IDE, L.O.S.T., and Spiral Neural Network Engine.">
+  <meta property="og:url" content="https://github.com/BlulightningXD/obscura-studios-website">
+  <meta property="og:image" content="og-preview.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Obscura Studios — Indie Software, AI &amp; Game Studio">
+  <meta name="twitter:description" content="Independent collective building multiuser developer tools, local AI architectures, and atmospheric indie games.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Obscura Studios",
+    "description": "Independent software, applied AI, and game studio building multiuser developer tools and atmospheric interactive worlds.",
+    "url": "https://github.com/BlulightningXD/obscura-studios-website",
+    "sameAs": [
+      "https://workspacecoding.vercel.app/",
+      "https://github.com/BlulightningXD",
+      "https://github.com/SniperScript/workspace-gc-vscode"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Obsidian-Glass Pill Navigation -->
+  <header class="header" id="siteHeader">
+    <a class="brand-link" href="#home" aria-label="Obscura Studios Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="22" stroke="#f7f5f0" stroke-width="2.4"/>
+          <circle cx="24" cy="32" r="14" stroke="#f7f5f0" stroke-width="1.6" opacity="0.5"/>
+          <circle cx="19" cy="32" r="3" fill="#f5d7a0"/>
+        </svg>
+      </span>
+      <span class="brand-name">Obscura</span>
+    </a>
+
+    <nav class="nav" id="desktopNav" aria-label="Primary">
+      <a href="#home" class="active" data-nav="home">Home</a>
+      <a href="#works" data-nav="works">Works</a>
+      <a href="#divisions" data-nav="divisions">Studio</a>
+      <a href="#team" data-nav="team">Team</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <span class="nav-dot" id="navDot" aria-hidden="true"></span>
+    </nav>
+
+    <a class="nav-cta" href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">
+      <span>Try Workspace</span>
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size:11px;"></i>
+    </a>
+
+    <button class="burger" id="burger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <div class="menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+    <nav class="mlinks" aria-label="Mobile">
+      <a href="#home" class="active" data-nav="home">Home</a>
+      <a href="#works" data-nav="works">Selected Works</a>
+      <a href="#divisions" data-nav="divisions">Studio &amp; Divisions</a>
+      <a href="#team" data-nav="team">Core Team</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">
+      <span>Try Workspace Live</span>
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size:11px;"></i>
+    </a>
+  </div>
+
+  <!-- 100dvh Camera Obscura Atmospheric Hero -->
+  <section class="hero-stage" id="home" aria-label="Obscura Studios Hero">
+    <div class="scroll-sentinel" id="scrollSentinel" aria-hidden="true"></div>
+    <div class="aperture-bg" id="apertureBg" aria-hidden="true">
+      <div class="light-shaft"></div>
+      <div class="eclipse-ring"></div>
+      <div class="hero-vignette"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="studio-badge anim" style="--d:.06s">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Obscura Studios · Indie Software, AI &amp; Games</span>
+      </div>
+
+      <h1 class="hero-title anim" style="--d:.16s">
+        Crafted in Shadow,<br><em>Built for the Light.</em>
+      </h1>
+
+      <p class="hero-sub anim" style="--d:.28s">
+        An independent engineering and creative collective forging multiuser developer tools, local-first AI architectures, and atmospheric interactive worlds under one roof.
+      </p>
+
+      <div class="hero-actions anim" style="--d:.40s">
+        <a class="btn-primary" href="#works">
+          <span>Explore Selected Works</span>
+          <i class="fa-solid fa-arrow-down" aria-hidden="true" style="font-size:12px;"></i>
+        </a>
+        <a class="btn-ghost" href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <span>Workspace Live Site</span>
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size:12px;"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="telemetry anim" id="telemetry" style="--d:.52s" aria-label="Studio telemetry">
+      <div class="t-item">
+        <span class="t-val" data-count="4" data-prefix="0" data-suffix="">04</span>
+        <span class="t-lbl">Active Studio Projects</span>
+      </div>
+      <div class="t-item">
+        <span class="t-val" data-count="3" data-prefix="0" data-suffix="">03</span>
+        <span class="t-lbl">Creative &amp; Tech Divisions</span>
+      </div>
+      <div class="t-item">
+        <span class="t-val" data-count="100" data-prefix="" data-suffix="%">100%</span>
+        <span class="t-lbl">Independent &amp; Craft-First</span>
+      </div>
+      <div class="t-item">
+        <span class="t-val" data-count="0" data-prefix="$" data-suffix="">$0</span>
+        <span class="t-lbl">Cloud Lock-In Philosophy</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Section 1: Selected Works (Filterable Real Portfolio) -->
+    <section class="section" id="works" aria-labelledby="worksHeading">
+      <div class="sec-top reveal-on-scroll">
+        <div>
+          <div class="sec-kicker"><span>01</span> / Selected Works</div>
+          <h2 class="sec-title" id="worksHeading">Tools We Ship &amp;<br><em>Worlds We Forge.</em></h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by division">
+          <button type="button" role="tab" aria-selected="true" class="filter-btn active" data-filter="all">All Works (4)</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="devtools">DevTools &amp; AI</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="games">Games &amp; Labs</button>
+        </div>
+      </div>
+
+      <div class="works-grid" id="worksGrid">
+        <!-- Project 01: Workspace (Flagship Featured Card) -->
+        <article class="work-card featured reveal-on-scroll" data-cat="devtools">
+          <div>
+            <div class="work-meta">
+              <span class="work-idx">01 · FLAGSHIP RELEASE</span>
+              <span class="status-pill live"><i class="fa-solid fa-circle" style="font-size:6px;" aria-hidden="true"></i> LIVE · v1.0.2</span>
+            </div>
+            <h3 class="work-title">Workspace for VS Code</h3>
+            <p class="work-desc">
+              Real-time multiuser coding group chats natively inside VS Code's Secondary Side Bar — featuring Shared Local AI streaming at $0 token cost, Antigravity model &amp; effort pickers, Smart 3-Way File Merge, 1-Click AI Checkpoints, and automatic Host-Offline Co-Host Failover.
+            </p>
+            <ul class="tag-row">
+              <li>Shared Local AI</li>
+              <li>Co-Host Failover</li>
+              <li>3-Way LCS Merge</li>
+              <li>Cyberproof HMAC</li>
+            </ul>
+            <div class="work-links">
+              <a class="link-pill" href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <span>Visit Live Site</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size:11px;"></i>
+              </a>
+              <a class="link-pill subtle" href="https://github.com/SniperScript/workspace-gc-vscode" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>GitHub Repo</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="work-visual" aria-label="Workspace telemetry preview">
+            <div class="wv-bar">
+              <div class="wv-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span>workspace-core · Secondary Side Bar</span>
+            </div>
+            <div class="wv-line cyan">
+              <strong>PeerBob · Ctrl+Shift+G</strong> — Shared <code>src/mergeEngine.ts:8-10</code> &amp; streamed <code>/run npm test</code>
+            </div>
+            <div class="wv-line">
+              <strong>Local AI (Shared by Host)</strong> — Patched UTF-8 BOM &amp; passed <strong>22/22</strong> Cyberproof tests with Checkpoint #01
+            </div>
+            <div class="wv-line gold">
+              <strong>Continuity Engine</strong> — Host offline? Auto-elected <strong>Co-Host: PeerCharlie</strong> · 0 conflicts
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02: Nexus IDE -->
+        <article class="work-card reveal-on-scroll" data-cat="devtools">
+          <div>
+            <div class="work-meta">
+              <span class="work-idx">02 · DEVTOOLS &amp; AI</span>
+              <span class="status-pill live">OPEN SOURCE</span>
+            </div>
+            <h3 class="work-title">Nexus IDE</h3>
+            <p class="work-desc">
+              A multiuser AI-native desktop development environment built on real-time Yjs CRDT collaboration, combining personal and shared AI agents, Google OAuth, and native Windows &amp; Linux desktop execution.
+            </p>
+            <ul class="tag-row">
+              <li>Yjs CRDT Sync</li>
+              <li>Personal &amp; Shared Agents</li>
+              <li>Cross-Platform Desktop</li>
+            </ul>
+          </div>
+          <div class="work-links">
+            <a class="link-pill subtle" href="https://github.com/BlulightningXD/nexus-ide" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>Explore on GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 03: L.O.S.T. (Game) -->
+        <article class="work-card reveal-on-scroll" data-cat="games">
+          <div>
+            <div class="work-meta">
+              <span class="work-idx">03 · INTERACTIVE WORLD</span>
+              <span class="status-pill dev">IN DEVELOPMENT</span>
+            </div>
+            <h3 class="work-title">L.O.S.T.</h3>
+            <p class="work-desc">
+              Obscura Studios' flagship atmospheric indie game project — exploring tension, lighting contrast, and tactile environmental storytelling built directly by our core game division.
+            </p>
+            <ul class="tag-row">
+              <li>Indie Game</li>
+              <li>Atmospheric Lighting</li>
+              <li>Original IP</li>
+            </ul>
+          </div>
+          <div class="work-links">
+            <a class="link-pill subtle" href="#contact">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span>Request Playtest Access</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 04: Spiral Neural Network Engine -->
+        <article class="work-card reveal-on-scroll" data-cat="games">
+          <div>
+            <div class="work-meta">
+              <span class="work-idx">04 · AI LABS &amp; SIMULATION</span>
+              <span class="status-pill live">OPEN SOURCE</span>
+            </div>
+            <h3 class="work-title">Spiral Neural Network Engine</h3>
+            <p class="work-desc">
+              An experimental neural architecture and interactive visual simulator from Obscura Labs — probing non-standard topologies, real-time weight dynamics, and transparent AI experimentation.
+            </p>
+            <ul class="tag-row">
+              <li>Neural Simulator</li>
+              <li>Custom Architecture</li>
+              <li>Obscura Labs</li>
+            </ul>
+          </div>
+          <div class="work-links">
+            <a class="link-pill subtle" href="https://github.com/BlulightningXD/SpiralNeuralNetworkEngine" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>Inspect Simulator</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Studio Manifesto & Core Divisions -->
+    <section class="section" id="divisions" aria-labelledby="divisionsHeading">
+      <div class="sec-top reveal-on-scroll">
+        <div>
+          <div class="sec-kicker"><span>02</span> / Philosophy &amp; Divisions</div>
+          <h2 class="sec-title" id="divisionsHeading">Three Disciplines.<br><em>One Obscura Standard.</em></h2>
+        </div>
+        <p class="sec-lead">
+          Just like a camera obscura focuses stray rays into a sharp image inside darkness, we strip away bloat until only fast systems and memorable craft remain.
+        </p>
+      </div>
+
+      <div class="manifesto-grid">
+        <div class="reveal-on-scroll">
+          <p class="manifesto-quote">
+            We don't draw a wall between <em>systems engineering</em> and <em>creative direction.</em>
+          </p>
+          <p class="manifesto-body">
+            The same obsession with frame timing, zero-lag responsiveness, and atmospheric lighting that powers an unforgettable indie game also makes developer tools feel effortless. Every project leaving Obscura Studios is local-first, resilient under real-world failure, and built without cloud lock-in.
+          </p>
+          <ul class="principles">
+            <li><strong>01 · LOCAL-FIRST</strong>Your code, models, and saves belong on your machine first.</li>
+            <li><strong>02 · ZERO BLOAT</strong>Lean binaries, zero-dependency frontends, and sub-5ms interactions.</li>
+            <li><strong>03 · RESILIENT</strong>Automatic failover, 3-way merge, and crash recovery by default.</li>
+            <li><strong>04 · ATMOSPHERIC</strong>Every pixel, hover light, and sound cue feels intentional.</li>
+          </ul>
+        </div>
+
+        <div class="div-stack" id="divStack">
+          <article class="div-card reveal-on-scroll">
+            <div class="div-head">
+              <span class="div-num">DIVISION 01</span>
+              <i class="fa-solid fa-code-branch" aria-hidden="true" style="color:var(--gold);"></i>
+            </div>
+            <h3>Multiuser Developer Tools</h3>
+            <p>
+              Real-time IDE extensions, CRDT collaboration engines, secure peer-to-peer tunnels, and zero-conflict synchronization built for teams that ship fast.
+            </p>
+          </article>
+
+          <article class="div-card reveal-on-scroll">
+            <div class="div-head">
+              <span class="div-num">DIVISION 02</span>
+              <i class="fa-solid fa-microchip" aria-hidden="true" style="color:var(--cyan);"></i>
+            </div>
+            <h3>Applied &amp; Local AI Systems</h3>
+            <p>
+              Shared Local AI proxies, multi-agent orchestration, checkpointed code editing, and experimental neural simulation engines running without recurring cloud taxes.
+            </p>
+          </article>
+
+          <article class="div-card reveal-on-scroll">
+            <div class="div-head">
+              <span class="div-num">DIVISION 03</span>
+              <i class="fa-solid fa-gamepad" aria-hidden="true" style="color:var(--violet);"></i>
+            </div>
+            <h3>Interactive Worlds &amp; Games</h3>
+            <p>
+              Original dark-atmosphere indie titles, custom shaders, tactile game feel, and moody visual storytelling crafted from scratch by our studio team.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Core Team Roster (Hydrated from STUDIO_TEAM in app.js) -->
+    <section class="section" id="team" aria-labelledby="teamHeading">
+      <div class="sec-top reveal-on-scroll">
+        <div>
+          <div class="sec-kicker"><span>03</span> / The Collective</div>
+          <h2 class="sec-title" id="teamHeading">Minds Behind<br><em>Obscura Studios.</em></h2>
+        </div>
+        <p class="sec-lead">
+          A tight-knit indie crew of systems builders, AI engineers, and world designers. Easily customize every card via <code>STUDIO_TEAM</code> in <code>app.js</code>.
+        </p>
+      </div>
+
+      <div class="team-grid" id="teamGrid"></div>
+    </section>
+
+    <!-- Section 4: Contact / Send a Signal -->
+    <section class="section" id="contact" aria-labelledby="contactHeading">
+      <div class="sec-top reveal-on-scroll">
+        <div>
+          <div class="sec-kicker"><span>04</span> / Transmission</div>
+          <h2 class="sec-title" id="contactHeading">Build Something<br><em>Unforgettable</em> With Us.</h2>
+        </div>
+        <p class="sec-lead">
+          Want to collaborate on open-source tools, join an upcoming playtest for L.O.S.T., or partner with Obscura Studios? Send a signal below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal-on-scroll">
+          <div>
+            <div class="sec-kicker" style="margin-bottom:8px;">Direct Channels</div>
+            <h3 style="font-family:var(--font-serif);font-size:32px;font-weight:400;color:var(--text);">Find Obscura Online</h3>
+            <p style="margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.6;">
+              Follow our live releases, inspect open-source repositories, or try our flagship VS Code extension right now.
+            </p>
+          </div>
+
+          <div class="channel-list">
+            <a class="channel-item" href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span><i class="fa-solid fa-bolt" aria-hidden="true" style="color:var(--gold);margin-right:10px;"></i>Workspace Live Website</span>
+              <small>workspacecoding.vercel.app ↗</small>
+            </a>
+            <a class="channel-item" href="https://github.com/BlulightningXD" target="_blank" rel="noopener noreferrer">
+              <span><i class="fa-brands fa-github" aria-hidden="true" style="color:var(--text);margin-right:10px;"></i>GitHub · BlulightningXD</span>
+              <small>@BlulightningXD ↗</small>
+            </a>
+            <a class="channel-item" href="https://github.com/SniperScript/workspace-gc-vscode" target="_blank" rel="noopener noreferrer">
+              <span><i class="fa-solid fa-code" aria-hidden="true" style="color:var(--cyan);margin-right:10px;"></i>Workspace Extension Repo</span>
+              <small>SniperScript/workspace-gc ↗</small>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card reveal-on-scroll">
+          <form class="signal-form" id="signalForm" novalidate>
+            <div class="field">
+              <label for="sigName">Your Name / Handle</label>
+              <input id="sigName" name="name" type="text" placeholder="Alex / @handle" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="sigTopic">Division / Topic</label>
+              <select id="sigTopic" name="topic">
+                <option value="Collaboration / Join Obscura">Collaboration / Join Obscura Studios</option>
+                <option value="Workspace / DevTools Feedback">Workspace &amp; DevTools Inquiry</option>
+                <option value="L.O.S.T. Playtest Access">L.O.S.T. Game Playtest Access</option>
+                <option value="General Studio Inquiry">General Studio Inquiry</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sigMessage">Message</label>
+              <textarea id="sigMessage" name="message" placeholder="Tell us what you're building or how you'd like to collaborate..." required></textarea>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+              <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true" style="font-size:12px;"></i>
+                <span>Copy &amp; Prepare Signal</span>
+              </button>
+              <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div style="display:inline-flex;align-items:center;gap:10px;">
+      <img src="favicon.svg" alt="" width="24" height="24" style="border-radius:50%;">
+      <strong style="color:var(--text);font-weight:600;">Obscura Studios</strong>
+      <span>· Crafted in Shadow, Built for the Light.</span>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#home">Home</a>
+      <a href="#works">Works</a>
+      <a href="#divisions">Studio</a>
+      <a href="#team">Team</a>
+      <a href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">Workspace</a>
+      <a href="https://github.com/BlulightningXD" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
