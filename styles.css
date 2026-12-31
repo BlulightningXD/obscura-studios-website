@@ -898,7 +898,227 @@ button {
   color: #fff;
 }
 
-/* --- Section 3: Team Roster (#team) --- */
+/* --- Section 3: Studio Devlog & Live Roadmap (#roadmap) --- */
+.roadmap-layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.roadmap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mile-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mile-card:hover {
+  border-color: rgba(167, 139, 250, 0.42);
+  transform: translate3d(0, -3px, 0);
+}
+
+.mile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.mile-status .m-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.mile-status.live {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: var(--emerald);
+}
+
+.mile-status.dev {
+  background: var(--violet-soft);
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  color: var(--violet);
+}
+
+.mile-status.next {
+  background: var(--cyan-soft);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--cyan);
+}
+
+.mile-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.mile-card h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 12px;
+}
+
+.mile-card p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.devlog-panel {
+  min-width: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.devlog-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 18px;
+  background: #0e0e16;
+  border-bottom: 1px solid var(--border);
+}
+
+.devlog-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.devlog-filters {
+  display: inline-flex;
+  gap: 5px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #06060b;
+  border: 1px solid var(--border);
+}
+
+.dlog-tab {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dlog-tab:hover {
+  color: #fff;
+}
+
+.dlog-tab.active {
+  background: #fff;
+  color: #050508;
+  font-weight: 600;
+}
+
+.devlog-feed {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dlog-item {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: border-color 0.22s ease;
+}
+
+.dlog-item:hover {
+  border-color: var(--border-strong);
+}
+
+.dlog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.dlog-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.dlog-badge.lost {
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+
+.dlog-item h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.dlog-item p {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.56;
+  color: var(--muted);
+}
+
+.dlog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--cyan);
+}
+
+.dlog-link:hover {
+  text-decoration: underline;
+}
+
+/* --- Section 4: Team Roster (#team) --- */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1163,6 +1383,7 @@ button {
 /* --- Responsive Breakpoints --- */
 @media (max-width: 960px) {
   .craft-grid,
+  .roadmap-layout,
   .contact-grid {
     grid-template-columns: 1fr;
   }

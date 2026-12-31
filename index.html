@@ -64,6 +64,7 @@
       <a href="#home" class="active" data-nav="home">Home</a>
       <a href="#craft" data-nav="craft">What We Build</a>
       <a href="#works" data-nav="works">Projects</a>
+      <a href="#roadmap" data-nav="roadmap">Devlog</a>
       <a href="#team" data-nav="team">Team</a>
       <a href="#contact" data-nav="contact">Contact</a>
       <span class="nav-dots" id="navDot" aria-hidden="true"></span>
@@ -85,6 +86,7 @@
       <a href="#home" class="active" data-nav="home">Home</a>
       <a href="#craft" data-nav="craft">What We Build</a>
       <a href="#works" data-nav="works">Projects</a>
+      <a href="#roadmap" data-nav="roadmap">Devlog &amp; Roadmap</a>
       <a href="#team" data-nav="team">Team</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </nav>
@@ -301,7 +303,73 @@
       </div>
     </section>
 
-    <!-- Section 3: Team Roster -->
+    <!-- Section 3: Studio Devlog & Live Roadmap -->
+    <section class="section" id="roadmap" aria-labelledby="roadmapHeading">
+      <div class="sec-head reveal-on-scroll">
+        <div class="sec-kicker"><i class="fa-solid fa-wave-square" aria-hidden="true"></i> Studio Devlog &amp; Roadmap</div>
+        <h2 class="sec-title" id="roadmapHeading">Live Ship Log &amp; What's Next</h2>
+        <p class="sec-desc">
+          Auto-synced with our latest <strong>Workspace</strong> GitHub releases alongside active <strong>L.O.S.T.</strong> environment &amp; studio milestones.
+        </p>
+      </div>
+
+      <div class="roadmap-layout">
+        <!-- Left: 3-Stage Studio Roadmap -->
+        <div class="roadmap-col reveal-on-scroll">
+          <article class="mile-card">
+            <div class="mile-head">
+              <span class="mile-status live"><span class="m-dot" aria-hidden="true"></span> Now Live</span>
+              <span class="mile-tag" id="roadmapLiveTag">v1.0.2</span>
+            </div>
+            <h3>Workspace for VS Code</h3>
+            <p>
+              Shipped Shared Local AI streaming, Smart 3-Way File Merge, 1-Click AI Checkpoints, Follow Mode, and automatic Host-Offline Co-Host Failover.
+            </p>
+          </article>
+
+          <article class="mile-card">
+            <div class="mile-head">
+              <span class="mile-status dev"><span class="m-dot" aria-hidden="true"></span> Building Now</span>
+              <span class="mile-tag">L.O.S.T.</span>
+            </div>
+            <h3>Environment &amp; Shader Pass</h3>
+            <p>
+              Crafting atmospheric world zones, volumetric dark-noir lighting, and core gameplay QA playtesting with BlulightningXD &amp; DareConduit.
+            </p>
+          </article>
+
+          <article class="mile-card">
+            <div class="mile-head">
+              <span class="mile-status next"><span class="m-dot" aria-hidden="true"></span> Next Up</span>
+              <span class="mile-tag">2027</span>
+            </div>
+            <h3>L.O.S.T. Closed Playtest</h3>
+            <p>
+              Opening invite-only early playtest builds for L.O.S.T. alongside new local-first developer utilities from Obscura Studios.
+            </p>
+          </article>
+        </div>
+
+        <!-- Right: Live Synced Devlog Feed -->
+        <div class="devlog-panel reveal-on-scroll">
+          <div class="devlog-top">
+            <div class="devlog-title-wrap">
+              <span class="live-dot" aria-hidden="true"></span>
+              <strong>Recent Studio Drops</strong>
+            </div>
+            <div class="devlog-filters" role="tablist" aria-label="Filter devlog entries">
+              <button type="button" role="tab" aria-selected="true" class="dlog-tab active" data-dlog="all">All</button>
+              <button type="button" role="tab" aria-selected="false" class="dlog-tab" data-dlog="workspace">Workspace</button>
+              <button type="button" role="tab" aria-selected="false" class="dlog-tab" data-dlog="lost">L.O.S.T.</button>
+            </div>
+          </div>
+
+          <div class="devlog-feed" id="devlogFeed" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Team Roster -->
     <section class="section" id="team" aria-labelledby="teamHeading">
       <div class="sec-head reveal-on-scroll">
         <div class="sec-kicker"><i class="fa-solid fa-users" aria-hidden="true"></i> The Collective</div>
@@ -386,6 +454,7 @@
       <a href="#home">Home</a>
       <a href="#craft">What We Build</a>
       <a href="#works">Projects</a>
+      <a href="#roadmap">Devlog</a>
       <a href="#team">Team</a>
       <a href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">Workspace</a>
       <a href="https://github.com/BlulightningXD" target="_blank" rel="noopener noreferrer">GitHub</a>

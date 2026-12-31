@@ -417,7 +417,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureNavDot);
   window.addEventListener('resize', measureNavDot, { passive: true });
 
-  var sectionIds = ['home', 'craft', 'works', 'team', 'contact'];
+  var sectionIds = ['home', 'craft', 'works', 'roadmap', 'team', 'contact'];
   if ('IntersectionObserver' in window) {
     var navObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -484,7 +484,109 @@
     }, { passive: true });
   }
 
-  /* 9. Project Filter Tabs */
+  /* 9. Live GitHub Release Sync + Curated Studio Devlog */
+  var devlogFeed = document.getElementById('devlogFeed');
+  var roadmapLiveTag = document.getElementById('roadmapLiveTag');
+  var activeDlogFilter = 'all';
+
+  var curatedEntries = [
+    {
+      cat: 'lost',
+      badge: 'L.O.S.T. · ENV PASS',
+      date: 'Active Milestone',
+      title: 'Dark-Noir Environment & Lighting Iteration',
+      summary: 'DareConduit & BlulightningXD are refining atmospheric level geometry, moody fog shaders, and playtest collision passes.',
+      url: '#contact',
+      linkText: 'Request Playtest Access →'
+    },
+    {
+      cat: 'workspace',
+      badge: 'WORKSPACE · v1.0.2',
+      date: 'Latest Release',
+      title: 'Shared Local AI Streaming & Smart Fallback',
+      summary: 'Real-time NDJSON streaming for Host-shared Local AI with automatic HTTP 400 fallback so remote teammates prompt seamlessly.',
+      url: 'https://github.com/SniperScript/workspace-gc-vscode/releases/latest',
+      linkText: 'View Release on GitHub ↗'
+    },
+    {
+      cat: 'workspace',
+      badge: 'WORKSPACE · v1.0.0',
+      date: 'Major Release',
+      title: '3-Way Merge, AI Checkpoints & Co-Host Failover',
+      summary: 'Launched LCS 3-Way File Merge, 1-Click Checkpoints & Rollback, Follow Mode, /recap, and Host-Offline Co-Host Continuity.',
+      url: 'https://github.com/SniperScript/workspace-gc-vscode/releases',
+      linkText: 'Full Changelog ↗'
+    }
+  ];
+
+  var devlogItems = curatedEntries.slice();
+
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderDevlog() {
+    if (!devlogFeed) return;
+    var list = devlogItems.filter(function (it) {
+      return activeDlogFilter === 'all' || it.cat === activeDlogFilter;
+    });
+    devlogFeed.innerHTML = list.map(function (it) {
+      var ext = it.url && it.url.indexOf('http') === 0;
+      var attrs = ext ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return '<article class="dlog-item">'
+        + '<div class="dlog-meta">'
+        + '<span class="dlog-badge' + (it.cat === 'lost' ? ' lost' : '') + '">' + esc(it.badge) + '</span>'
+        + '<span>' + esc(it.date) + '</span>'
+        + '</div>'
+        + '<h4>' + esc(it.title) + '</h4>'
+        + '<p>' + esc(it.summary) + '</p>'
+        + (it.url ? '<a class="dlog-link" href="' + it.url + '"' + attrs + '>' + esc(it.linkText || 'Inspect →') + '</a>' : '')
+        + '</article>';
+    }).join('');
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-dlog]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeDlogFilter = btn.getAttribute('data-dlog') || 'all';
+      Array.prototype.slice.call(document.querySelectorAll('[data-dlog]')).forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderDevlog();
+    });
+  });
+
+  renderDevlog();
+
+  /* Auto-sync latest Workspace GitHub Releases (graceful offline fallback) */
+  fetch('https://api.github.com/repos/SniperScript/workspace-gc-vscode/releases?per_page=2', {
+    headers: { Accept: 'application/vnd.github+json' }
+  })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (releases) {
+      if (!Array.isArray(releases) || releases.length === 0) return;
+      var latest = releases[0];
+      if (roadmapLiveTag && latest.tag_name) roadmapLiveTag.textContent = latest.tag_name;
+      var liveMapped = releases.map(function (rel) {
+        var dt = rel.published_at ? new Date(rel.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'GitHub Release';
+        var cleanTitle = ('Workspace ' + (rel.tag_name || '') + ' — Live Release').trim();
+        return {
+          cat: 'workspace',
+          badge: 'WORKSPACE · ' + (rel.tag_name || 'LIVE'),
+          date: dt,
+          title: cleanTitle,
+          summary: 'Published to GitHub Releases with packaged .vsix and automatic in-editor update delivery.',
+          url: rel.html_url || 'https://github.com/SniperScript/workspace-gc-vscode/releases',
+          linkText: 'View ' + (rel.tag_name || 'Release') + ' on GitHub ↗'
+        };
+      });
+      devlogItems = [curatedEntries[0]].concat(liveMapped);
+      renderDevlog();
+    })
+    .catch(function () {});
+
+  /* 10. Project Filter Tabs */
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
   var workCards = Array.prototype.slice.call(document.querySelectorAll('#worksGrid .bento-card'));
   filterBtns.forEach(function (btn) {
