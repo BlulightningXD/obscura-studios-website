@@ -7,35 +7,35 @@
      ========================================================================= */
   var STUDIO_TEAM = [
     {
-      monogram: 'B',
+      code: '01',
       name: 'BlulightningXD',
-      role: 'Founder & Lead Systems',
+      role: 'Founder // Lead Systems',
       bio: 'Architects multiuser engines, local-first AI pipelines, and cross-platform developer tools.',
       handle: '@BlulightningXD',
       url: 'https://github.com/BlulightningXD'
     },
     {
-      monogram: 'S',
+      code: '02',
       name: 'SniperScript',
-      role: 'Co-Founder & Tooling Lead',
+      role: 'Co-Founder // Tooling Lead',
       bio: 'Drives VS Code integration, Cyberproof security protocols, and continuous release engineering.',
       handle: '@SniperScript',
       url: 'https://github.com/SniperScript/workspace-gc-vscode'
     },
     {
-      monogram: 'G',
+      code: '03',
       name: 'World & Game Systems',
-      role: 'Game Design · L.O.S.T.',
-      bio: 'Crafts atmospheric mechanics, lighting mood, and tactile gameplay loops for Obscura titles.',
-      handle: 'Open / Editable Slot',
+      role: 'Game Design // L.O.S.T.',
+      bio: 'Crafts atmospheric mechanics, noir lighting contrast, and tactile gameplay loops for Obscura titles.',
+      handle: 'Editable Roster Slot',
       url: '#contact'
     },
     {
-      monogram: 'V',
+      code: '04',
       name: 'Visuals & Interface',
-      role: 'Design Systems & Motion',
-      bio: 'Shapes dark-editorial art direction, custom shaders, and 120fps interactive experiences.',
-      handle: 'Open / Editable Slot',
+      role: 'Design Systems // Motion',
+      bio: 'Shapes tactical UI systems, custom shaders, and 120fps interactive studio experiences.',
+      handle: 'Editable Roster Slot',
       url: '#contact'
     }
   ];
@@ -49,9 +49,9 @@
     teamGrid.innerHTML = STUDIO_TEAM.map(function (m, idx) {
       var ext = m.url && m.url.indexOf('http') === 0;
       var attrs = ext ? ' target="_blank" rel="noopener noreferrer"' : '';
-      return '<article class="team-card reveal-on-scroll" style="--stagger:' + idx + '">'
+      return '<article class="team-card hud-frame reveal-on-scroll" style="--stagger:' + idx + '">'
         + '<div>'
-        + '<div class="avatar-monogram" aria-hidden="true">' + m.monogram + '</div>'
+        + '<div class="avatar-tag" aria-hidden="true">' + m.code + '</div>'
         + '<h3 class="team-name">' + m.name + '</h3>'
         + '<div class="team-role">' + m.role + '</div>'
         + '<p class="team-bio">' + m.bio + '</p>'
@@ -215,7 +215,7 @@
       var target = document.getElementById(href.slice(1));
       if (!target) return;
       e.preventDefault();
-      var dest = href === '#home' ? 0 : Math.max(0, target.getBoundingClientRect().top + (window.scrollY || 0) - 84);
+      var dest = href === '#home' ? 0 : Math.max(0, target.getBoundingClientRect().top + (window.scrollY || 0) - 76);
       if (smoothScrollTo) {
         smoothScrollTo(dest);
       } else {
@@ -227,7 +227,7 @@
     });
   });
 
-  /* 4. Zero-Polling Scrolled Header Sentinel & Gliding Gold Nav Dot */
+  /* 4. Zero-Polling Scrolled Header Sentinel & Gliding Crimson Nav Bar */
   var headerEl = document.getElementById('siteHeader');
   var scrollSentinel = document.getElementById('scrollSentinel');
   if (headerEl && scrollSentinel && 'IntersectionObserver' in window) {
@@ -319,9 +319,9 @@
     revealEls.forEach(function (el) { el.classList.add('in-view', 'settled'); });
   }
 
-  /* 6. Interactive Camera Obscura Aperture Drift + Card Spotlight (rAF-Gated, Zero Idle Loop) */
+  /* 6. Interactive Crimson Sweep + Live HUD Coordinates + Card Spotlight (rAF-Gated) */
   var apertureBg = document.getElementById('apertureBg');
-  var heroSection = document.getElementById('home');
+  var hudCoords = document.getElementById('hudCoords');
   if (finePointer && !reduceMotion) {
     var spotRaf = 0;
     var lastEv = null;
@@ -332,13 +332,20 @@
           spotRaf = 0;
           if (!lastEv) return;
           var ev = lastEv;
-          if (apertureBg && heroSection && ev.clientY < window.innerHeight) {
-            var nx = (ev.clientX / window.innerWidth - 0.5) * 44;
-            var ny = (ev.clientY / window.innerHeight - 0.5) * 28;
-            apertureBg.style.setProperty('--px', nx.toFixed(1) + 'px');
-            apertureBg.style.setProperty('--py', ny.toFixed(1) + 'px');
+          if (ev.clientY < window.innerHeight) {
+            if (apertureBg) {
+              var nx = (ev.clientX / window.innerWidth - 0.5) * 64;
+              var ny = (ev.clientY / window.innerHeight - 0.5) * 42;
+              apertureBg.style.setProperty('--px', nx.toFixed(1) + 'px');
+              apertureBg.style.setProperty('--py', ny.toFixed(1) + 'px');
+            }
+            if (hudCoords) {
+              var rx = ((ev.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(2);
+              var ry = ((ev.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(2);
+              hudCoords.textContent = 'PTR // ' + rx + ' : ' + ry;
+            }
           }
-          var card = ev.target && ev.target.closest ? ev.target.closest('.work-card, .div-card, .team-card, .contact-card') : null;
+          var card = ev.target && ev.target.closest ? ev.target.closest('.work-card, .team-card, .contact-card') : null;
           if (card) {
             var r = card.getBoundingClientRect();
             card.style.setProperty('--mx', (ev.clientX - r.left).toFixed(1) + 'px');
@@ -378,20 +385,20 @@
       var topic = (document.getElementById('sigTopic').value || '').trim();
       var msg = (document.getElementById('sigMessage').value || '').trim();
       if (!name || !msg) {
-        formStatus.style.color = '#fda4af';
-        formStatus.textContent = 'Please add your name and a short message first.';
+        formStatus.style.color = '#ff4d6a';
+        formStatus.textContent = 'ERR // Enter your name and transmission message.';
         return;
       }
-      var summary = '[Obscura Studios · ' + topic + '] From ' + name + ': ' + msg;
-      formStatus.style.color = '#6ee7b7';
+      var summary = '[OBSCURA STUDIOS // ' + topic + '] From ' + name + ': ' + msg;
+      formStatus.style.color = '#34d399';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).then(function () {
-          formStatus.textContent = 'Signal copied to clipboard — ready to paste in GitHub or Discord!';
+          formStatus.textContent = 'OK // Signal copied to clipboard — ready to send.';
         }).catch(function () {
-          formStatus.textContent = 'Signal prepared for ' + name + ' (' + topic + ').';
+          formStatus.textContent = 'OK // Signal prepared for ' + name + '.';
         });
       } else {
-        formStatus.textContent = 'Signal prepared for ' + name + ' (' + topic + ').';
+        formStatus.textContent = 'OK // Signal prepared for ' + name + '.';
       }
       signalForm.reset();
     });
