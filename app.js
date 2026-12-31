@@ -425,7 +425,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureNavDot);
   window.addEventListener('resize', measureNavDot, { passive: true });
 
-  var sectionIds = ['home', 'lab', 'works', 'team', 'contact'];
+  var sectionIds = ['home', 'craft', 'works', 'team', 'contact'];
   if ('IntersectionObserver' in window) {
     var navObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -438,7 +438,7 @@
     });
   }
 
-  ['#worksGrid', '#teamGrid'].forEach(function (sel) {
+  ['#craftGrid', '#worksGrid', '#teamGrid'].forEach(function (sel) {
     var parent = document.querySelector(sel);
     if (!parent) return;
     Array.prototype.slice.call(parent.querySelectorAll('.reveal-on-scroll')).forEach(function (el, idx) {
@@ -468,196 +468,7 @@
     revealEls.forEach(function (el) { el.classList.add('in-view', 'settled'); });
   }
 
-  /* 7. Interactive 3-Tab Studio Lab (Game Dev 3D Viewport / Productivity IDE / AI Labs Spiral) */
-  var labCanvas = document.getElementById('labCanvas');
-  var labCodePane = document.getElementById('labCodePane');
-  var labStatus = document.getElementById('labStatus');
-  var inspKicker = document.getElementById('inspKicker');
-  var inspTitle = document.getElementById('inspTitle');
-  var inspDesc = document.getElementById('inspDesc');
-  var labControls = document.getElementById('labControls');
-  var inspLog = document.getElementById('inspLog');
-  var labSection = document.getElementById('lab');
-
-  var labState = {
-    mode: 'gamedev',
-    wireframe: true,
-    palette: 'violet', // violet | cyan | amber
-    fog: true,
-    aiPatched: false,
-    pulsePhase: 0,
-    visible: false
-  };
-
-  var labCtx = labCanvas && labCanvas.getContext ? labCanvas.getContext('2d') : null;
-  var lw = 600, lh = 380, labRaf = 0;
-
-  function resizeLab() {
-    if (!labCanvas || !labCtx) return;
-    var r = labCanvas.getBoundingClientRect();
-    if (r.width < 10) return;
-    var ratio = Math.min(2, window.devicePixelRatio || 1);
-    lw = Math.floor(r.width);
-    lh = Math.max(340, Math.floor(r.height));
-    labCanvas.width = Math.floor(lw * ratio);
-    labCanvas.height = Math.floor(lh * ratio);
-    labCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  }
-
-  function renderLabFrame(now) {
-    if (!labCtx || labState.mode === 'productivity') return;
-    var t = (now || 0) * 0.001;
-    labCtx.clearRect(0, 0, lw, lh);
-
-    var pal = labState.palette === 'cyan'
-      ? { a: '56, 189, 248', b: '52, 211, 153' }
-      : labState.palette === 'amber'
-        ? { a: '251, 191, 36', b: '251, 113, 133' }
-        : { a: '167, 139, 250', b: '56, 189, 248' };
-
-    /* Subtle atmospheric glow */
-    var grad = labCtx.createRadialGradient(lw * 0.5, lh * 0.5, 10, lw * 0.5, lh * 0.5, Math.min(lw, lh) * 0.55);
-    grad.addColorStop(0, 'rgba(' + pal.a + ',' + (labState.fog ? '0.22' : '0.09') + ')');
-    grad.addColorStop(1, 'rgba(6, 6, 11, 0)');
-    labCtx.fillStyle = grad;
-    labCtx.fillRect(0, 0, lw, lh);
-
-    if (labState.mode === 'gamedev') {
-      /* 3D Rotating Octahedron Monolith + Orbital Ring */
-      var angY = reduceMotion ? 0.6 : t * 0.65;
-      var angX = 0.35 + (reduceMotion ? 0 : Math.sin(t * 0.5) * 0.14);
-      var verts = [
-        [0, -1.35, 0], [0, 1.35, 0],
-        [0.95, 0, 0], [-0.95, 0, 0],
-        [0, 0, 0.95], [0, 0, -0.95]
-      ];
-      var edges = [
-        [0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],
-        [2,4],[4,3],[3,5],[5,2]
-      ];
-      var proj = verts.map(function (v) {
-        var x1 = v[0] * Math.cos(angY) - v[2] * Math.sin(angY);
-        var z1 = v[0] * Math.sin(angY) + v[2] * Math.cos(angY);
-        var y2 = v[1] * Math.cos(angX) - z1 * Math.sin(angX);
-        var z2 = v[1] * Math.sin(angX) + z1 * Math.cos(angX);
-        var s = 260 / (4.2 - z2);
-        return [lw * 0.5 + x1 * s, lh * 0.5 + y2 * s];
-      });
-
-      if (!labState.wireframe) {
-        labCtx.fillStyle = 'rgba(' + pal.a + ', 0.22)';
-        [[0,2,4],[0,4,3],[1,2,4],[1,4,3]].forEach(function (tri) {
-          labCtx.beginPath();
-          labCtx.moveTo(proj[tri[0]][0], proj[tri[0]][1]);
-          labCtx.lineTo(proj[tri[1]][0], proj[tri[1]][1]);
-          labCtx.lineTo(proj[tri[2]][0], proj[tri[2]][1]);
-          labCtx.closePath();
-          labCtx.fill();
-        });
-      }
-      labCtx.strokeStyle = 'rgba(' + pal.a + ', 0.92)';
-      labCtx.lineWidth = labState.wireframe ? 1.6 : 1.1;
-      edges.forEach(function (e) {
-        labCtx.beginPath();
-        labCtx.moveTo(proj[e[0]][0], proj[e[0]][1]);
-        labCtx.lineTo(proj[e[1]][0], proj[e[1]][1]);
-        labCtx.stroke();
-      });
-      /* Ground horizon ring */
-      labCtx.strokeStyle = 'rgba(' + pal.b + ', 0.35)';
-      labCtx.beginPath();
-      labCtx.ellipse(lw * 0.5, lh * 0.5 + 88, 130, 26, 0, 0, Math.PI * 2);
-      labCtx.stroke();
-    }
-  }
-
-  function loopLab(now) {
-    if (!labState.visible || reduceMotion || labState.mode === 'productivity') {
-      labRaf = 0;
-      return;
-    }
-    renderLabFrame(now);
-    labRaf = requestAnimationFrame(loopLab);
-  }
-
-  function renderLabUI() {
-    if (!labCanvas || !labCodePane || !labControls || !inspLog) return;
-    if (labState.mode === 'gamedev') {
-      labCanvas.hidden = false;
-      labCodePane.hidden = true;
-      labStatus.textContent = 'VIEWPORT · 60 FPS';
-      inspKicker.textContent = 'GAME ENGINE INSPECTOR';
-      inspTitle.textContent = 'L.O.S.T. — 3D Shader Viewport';
-      inspDesc.textContent = 'Toggle wireframe mesh rendering, switch real-time atmospheric lighting palettes, or toggle fog glow directly inside the viewport.';
-      labControls.innerHTML = ''
-        + '<button type="button" class="ctrl-btn' + (labState.wireframe ? ' active' : '') + '" data-act="wire">Wireframe: ' + (labState.wireframe ? 'ON' : 'SOLID') + '</button>'
-        + '<button type="button" class="ctrl-btn' + (labState.palette === 'violet' ? ' active' : '') + '" data-act="pal-violet">Violet</button>'
-        + '<button type="button" class="ctrl-btn' + (labState.palette === 'cyan' ? ' active' : '') + '" data-act="pal-cyan">Ice Cyan</button>'
-        + '<button type="button" class="ctrl-btn' + (labState.palette === 'amber' ? ' active' : '') + '" data-act="pal-amber">Ember</button>'
-        + '<button type="button" class="ctrl-btn' + (labState.fog ? ' active' : '') + '" data-act="fog">Fog: ' + (labState.fog ? 'ON' : 'OFF') + '</button>';
-      inspLog.innerHTML = '&gt; mesh: obscura_monolith.glb (320 tris)<br>&gt; mode: ' + (labState.wireframe ? 'Wireframe' : 'Lit Solid') + ' · palette: ' + labState.palette + ' · fog: ' + (labState.fog ? 'ON' : 'OFF');
-      resizeLab();
-      renderLabFrame(performance.now());
-      if (labState.visible && !labRaf && !reduceMotion) labRaf = requestAnimationFrame(loopLab);
-    } else {
-      labCanvas.hidden = true;
-      labCodePane.hidden = false;
-      labStatus.textContent = 'WORKSPACE · 3/3 SYNCED';
-      inspKicker.textContent = 'MULTIUSER PRODUCTIVITY';
-      inspTitle.textContent = 'Workspace — Shared Local AI';
-      inspDesc.textContent = 'Trigger a simulated Host-shared Local AI patch and watch Smart 3-Way Merge + 1-Click Checkpoints sync cleanly across teammates.';
-      labControls.innerHTML = ''
-        + '<button type="button" class="ctrl-btn' + (labState.aiPatched ? ' active' : '') + '" data-act="aifix">' + (labState.aiPatched ? '✓ Patched (22/22 PASS)' : 'Run Local AI Auto-Fix') + '</button>'
-        + '<a class="ctrl-btn" href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>';
-      inspLog.innerHTML = labState.aiPatched
-        ? '&gt; Local AI (Host Shared · $0 cost): BOM fix applied<br>&gt; Checkpoint #01 saved · PASS 22/22 cyberproof tests'
-        : '&gt; Room #workspace-core active (3/3 peers online)<br>&gt; Click "Run Local AI Auto-Fix" to preview live sync';
-    }
-  }
-
-  Array.prototype.slice.call(document.querySelectorAll('[data-lab]')).forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      labState.mode = tab.getAttribute('data-lab') || 'gamedev';
-      Array.prototype.slice.call(document.querySelectorAll('[data-lab]')).forEach(function (t) {
-        var active = t === tab;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      renderLabUI();
-    });
-  });
-
-  if (labControls) {
-    labControls.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-act]');
-      if (!btn) return;
-      var act = btn.getAttribute('data-act');
-      if (act === 'wire') labState.wireframe = !labState.wireframe;
-      else if (act === 'pal-violet') labState.palette = 'violet';
-      else if (act === 'pal-cyan') labState.palette = 'cyan';
-      else if (act === 'pal-amber') labState.palette = 'amber';
-      else if (act === 'fog') labState.fog = !labState.fog;
-      else if (act === 'aifix') labState.aiPatched = !labState.aiPatched;
-      else if (act === 'pulse') labState.pulsePhase = 0.02;
-      renderLabUI();
-    });
-  }
-
-  if (labSection && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        labState.visible = entry.isIntersecting;
-        if (labState.visible && labState.mode !== 'productivity' && !labRaf && !reduceMotion) {
-          resizeLab();
-          labRaf = requestAnimationFrame(loopLab);
-        }
-      });
-    }, { threshold: 0.05 }).observe(labSection);
-  }
-  window.addEventListener('resize', resizeLab, { passive: true });
-  renderLabUI();
-
-  /* 8. Fine-Pointer Parallax & Card Spotlight Sheen (rAF-Gated, Zero Idle Loop) */
+  /* 7. Fine-Pointer Parallax & Card Spotlight Sheen (rAF-Gated, Zero Idle Loop) */
   if (finePointer && !reduceMotion) {
     var spotRaf = 0;
     var lastEv = null;
@@ -670,7 +481,7 @@
           var ev = lastEv;
           pointerNX = (ev.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
           pointerNY = (ev.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-          var card = ev.target && ev.target.closest ? ev.target.closest('.bento-card, .team-card, .contact-card') : null;
+          var card = ev.target && ev.target.closest ? ev.target.closest('.craft-card, .bento-card, .team-card, .contact-card') : null;
           if (card) {
             var r = card.getBoundingClientRect();
             card.style.setProperty('--mx', (ev.clientX - r.left).toFixed(1) + 'px');

@@ -62,7 +62,7 @@
 
     <nav class="nav" id="desktopNav" aria-label="Primary">
       <a href="#home" class="active" data-nav="home">Home</a>
-      <a href="#lab" data-nav="lab">Studio Lab</a>
+      <a href="#craft" data-nav="craft">What We Build</a>
       <a href="#works" data-nav="works">Projects</a>
       <a href="#team" data-nav="team">Team</a>
       <a href="#contact" data-nav="contact">Contact</a>
@@ -83,7 +83,7 @@
   <div class="menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
     <nav class="mlinks" aria-label="Mobile">
       <a href="#home" class="active" data-nav="home">Home</a>
-      <a href="#lab" data-nav="lab">Studio Lab</a>
+      <a href="#craft" data-nav="craft">What We Build</a>
       <a href="#works" data-nav="works">Projects</a>
       <a href="#team" data-nav="team">Team</a>
       <a href="#contact" data-nav="contact">Contact</a>
@@ -121,9 +121,9 @@
       </p>
 
       <div class="cta-row anim" style="--d:.38s">
-        <a class="cta" href="#lab">
-          <i class="fa-solid fa-cubes" aria-hidden="true"></i>
-          <span>Launch Studio Lab</span>
+        <a class="cta" href="#works">
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+          <span>Explore Our Projects</span>
         </a>
         <a class="cta-sec" href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">
           <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -157,57 +157,70 @@
   </section>
 
   <main>
-    <!-- Section 1: Interactive 3-Tab Studio Lab Viewport -->
-    <section class="section" id="lab" aria-labelledby="labHeading">
+    <!-- Section 1: What We Build — 3-Pillar Craft Showcase -->
+    <section class="section" id="craft" aria-labelledby="craftHeading">
       <div class="sec-head reveal-on-scroll">
-        <div class="sec-kicker"><i class="fa-solid fa-cube" aria-hidden="true"></i> Interactive Studio Lab</div>
-        <h2 class="sec-title" id="labHeading">Where Game Engines Meet Developer Flow</h2>
+        <div class="sec-kicker"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> What We Build</div>
+        <h2 class="sec-title" id="craftHeading">Game-Engine Craft Meets Developer Flow</h2>
         <p class="sec-desc">
-          Switch live between our <strong>Game Dev 3D Viewport</strong> and <strong>Productivity IDE</strong> below — every mode is interactive.
+          Three core disciplines under one roof — built local-first, responsive at 60fps+, and engineered with zero cloud bloat.
         </p>
       </div>
 
-      <div class="lab-shell reveal-on-scroll">
-        <div class="lab-topbar">
-          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="lab-tabs" role="tablist" aria-label="Studio Lab mode">
-            <button type="button" role="tab" aria-selected="true" class="lab-tab active" data-lab="gamedev">
-              <i class="fa-solid fa-gamepad" aria-hidden="true"></i> Game Dev · L.O.S.T.
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="lab-tab" data-lab="productivity">
-              <i class="fa-solid fa-terminal" aria-hidden="true"></i> Productivity · Workspace
-            </button>
+      <div class="craft-grid" id="craftGrid">
+        <article class="craft-card reveal-on-scroll">
+          <div>
+            <div class="craft-top">
+              <div class="craft-icon cyan" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+              <span class="craft-idx">01 · PRODUCTIVITY</span>
+            </div>
+            <h3>Developer Productivity</h3>
+            <p>
+              Native, zero-friction IDE tooling designed to keep teams inside their editor — from multiuser group chats and live gutter cursors to 3-way auto-merge and 1-click checkpoints.
+            </p>
           </div>
-          <span class="lab-status" id="labStatus">VIEWPORT · 60 FPS</span>
-        </div>
+          <ul class="chip-list">
+            <li>Sub-5ms Echo</li>
+            <li>Zero Context Switch</li>
+            <li>VS Code Native</li>
+          </ul>
+        </article>
 
-        <div class="lab-stage">
-          <div class="lab-viewport" id="labViewport">
-            <canvas class="lab-canvas" id="labCanvas"></canvas>
-            <div class="lab-code-pane" id="labCodePane" hidden>
-              <div class="code-row"><span class="c-ln">1</span><span>// Workspace Secondary Side Bar — Multiuser + Shared Local AI</span></div>
-              <div class="code-row hi-cyan"><span class="c-ln">2</span><span>const merged = threeWayMerge(base, localDisk, peerEdit);<span class="c-pill">PeerBob · L2</span></span></div>
-              <div class="code-row" id="prodLine3"><span class="c-ln">3</span><span>if (!merged.clean) return openNativeDiffResolver();</span></div>
-              <div class="code-row hi-green" id="prodLine4"><span class="c-ln">4</span><span>await syncCheckpointToRoom(roomId, { rollback: true });<span class="c-pill green">Local AI Ready</span></span></div>
-              <div class="code-row"><span class="c-ln">5</span><span>// Host closed VS Code? Co-Host takes over with 0ms interruption.</span></div>
+        <article class="craft-card reveal-on-scroll">
+          <div>
+            <div class="craft-top">
+              <div class="craft-icon violet" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></div>
+              <span class="craft-idx">02 · GAME DEV</span>
             </div>
+            <h3>Atmospheric Game Dev</h3>
+            <p>
+              Original indie worlds shaped by moody real-time lighting, custom shader pipelines, tactile controls, and unmistakable dark-noir atmosphere — led by our upcoming title L.O.S.T.
+            </p>
           </div>
+          <ul class="chip-list">
+            <li>Custom Shaders</li>
+            <li>60fps Feel</li>
+            <li>Original IP</li>
+          </ul>
+        </article>
 
-          <div class="lab-inspector">
-            <div>
-              <div class="insp-kicker" id="inspKicker">GAME ENGINE INSPECTOR</div>
-              <h3 class="insp-title" id="inspTitle">L.O.S.T. — 3D Shader Viewport</h3>
-              <p class="insp-desc" id="inspDesc">
-                Toggle wireframe mesh rendering, switch real-time atmospheric lighting palettes, or adjust floating fog particles directly inside our mini viewport.
-              </p>
-              <div class="ctrl-group" id="labControls"></div>
+        <article class="craft-card reveal-on-scroll">
+          <div>
+            <div class="craft-top">
+              <div class="craft-icon emerald" aria-hidden="true"><i class="fa-solid fa-microchip"></i></div>
+              <span class="craft-idx">03 · LOCAL AI</span>
             </div>
-            <div class="insp-log" id="inspLog">
-              &gt; mesh: obscura_monolith.glb (320 tris)<br>
-              &gt; lighting: Violet Nebula · fog: Enabled
-            </div>
+            <h3>Local-First AI Systems</h3>
+            <p>
+              Shared Host Local AI streaming at $0 token cost alongside personal cloud reasoning models — keeping your source code, API keys, and workflows strictly on your team's machines.
+            </p>
           </div>
-        </div>
+          <ul class="chip-list">
+            <li>$0 Shared GPU</li>
+            <li>NDJSON Streaming</li>
+            <li>Privacy First</li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -375,7 +388,7 @@
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="#home">Home</a>
-      <a href="#lab">Studio Lab</a>
+      <a href="#craft">What We Build</a>
       <a href="#works">Projects</a>
       <a href="#team">Team</a>
       <a href="https://workspacecoding.vercel.app/" target="_blank" rel="noopener noreferrer">Workspace</a>

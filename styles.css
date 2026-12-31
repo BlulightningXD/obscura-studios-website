@@ -629,222 +629,89 @@ button {
   will-change: auto;
 }
 
-/* --- Section 1: Interactive 3-Tab Studio Lab Viewport (#lab) --- */
-.lab-shell {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(167, 139, 250, 0.08);
-}
-
-.lab-topbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 18px;
-  background: #0e0e16;
-  border-bottom: 1px solid var(--border);
-}
-
-.win-dots {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.win-dots span {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #2a2a38;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.lab-tabs {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 4px;
-  border-radius: 999px;
-  background: #07070c;
-  border: 1px solid var(--border);
-}
-
-.lab-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--muted);
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.lab-tab:hover {
-  color: #fff;
-}
-
-.lab-tab.active {
-  background: #fff;
-  color: #050508;
-  font-weight: 600;
-}
-
-.lab-status {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--cyan);
-}
-
-.lab-stage {
+/* --- Section 1: What We Build — 3-Pillar Craft Showcase (#craft) --- */
+.craft-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  min-height: 410px;
-}
-
-.lab-viewport {
-  position: relative;
-  min-width: 0;
-  background: #06060b;
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.lab-canvas {
-  width: 100%;
-  height: 100%;
-  min-height: 360px;
-  display: block;
-}
-
-.lab-code-pane {
-  padding: 20px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.75;
-  color: #d4d6e4;
-  overflow-x: auto;
-}
-
-.code-row {
-  display: flex;
-  padding: 2px 10px;
-  border-left: 3px solid transparent;
-  white-space: pre;
-}
-
-.code-row.hi-cyan {
-  background: rgba(56, 189, 248, 0.09);
-  border-left-color: var(--cyan);
-}
-
-.code-row.hi-green {
-  background: rgba(52, 211, 153, 0.11);
-  border-left-color: var(--emerald);
-}
-
-.c-ln {
-  width: 26px;
-  color: #56586b;
-  margin-right: 14px;
-  text-align: right;
-  flex-shrink: 0;
-}
-
-.c-pill {
-  margin-left: 10px;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.16);
-  color: var(--cyan);
-}
-
-.c-pill.green {
-  background: rgba(52, 211, 153, 0.16);
-  color: var(--emerald);
-}
-
-.lab-inspector {
-  min-width: 0;
-  padding: 22px;
-  background: #0b0b13;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
-.insp-kicker {
+.craft-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: clamp(24px, 2.8vw, 32px);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(20, 20, 30, 0.9) 0%, rgba(10, 10, 16, 0.96) 100%);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: border-color 0.3s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.craft-card:hover {
+  border-color: rgba(167, 139, 250, 0.42);
+  transform: translate3d(0, -4px, 0);
+}
+
+.craft-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.craft-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  border: 1px solid var(--border-strong);
+}
+
+.craft-icon.cyan {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border-color: rgba(56, 189, 248, 0.36);
+}
+
+.craft-icon.violet {
+  background: var(--violet-soft);
+  color: var(--violet);
+  border-color: rgba(167, 139, 250, 0.38);
+}
+
+.craft-icon.emerald {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--emerald);
+  border-color: rgba(52, 211, 153, 0.36);
+}
+
+.craft-idx {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--violet);
-}
-
-.insp-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
-  color: #fff;
-  margin-top: 6px;
-}
-
-.insp-desc {
-  margin-top: 8px;
-  font-size: 13.5px;
-  line-height: 1.6;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 
-.ctrl-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.ctrl-btn {
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  background: var(--surface-3);
-  border: 1px solid var(--border-strong);
-  color: #e4e6f0;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.ctrl-btn:hover {
-  border-color: var(--violet);
+.craft-card h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: #fff;
+  margin-top: 16px;
 }
 
-.ctrl-btn.active {
-  background: #fff;
-  color: #050508;
-  border-color: #fff;
-}
-
-.insp-log {
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: #06060b;
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  line-height: 1.6;
-  color: var(--subtle);
+.craft-card p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--muted);
 }
 
 /* --- Section 2: Rounded Bento Selected Works (#works) --- */
@@ -1207,6 +1074,7 @@ button {
 
 /* Fine-Pointer Violet/Cyan Spotlight Sheen */
 @media (hover: hover) and (pointer: fine) {
+  .craft-card::before,
   .bento-card::before,
   .team-card::before,
   .contact-card::before {
@@ -1219,6 +1087,7 @@ button {
     transition: opacity 0.32s ease;
     pointer-events: none;
   }
+  .craft-card:hover::before,
   .bento-card:hover::before,
   .team-card:hover::before,
   .contact-card:hover::before {
@@ -1293,13 +1162,9 @@ button {
 
 /* --- Responsive Breakpoints --- */
 @media (max-width: 960px) {
-  .lab-stage,
+  .craft-grid,
   .contact-grid {
     grid-template-columns: 1fr;
-  }
-  .lab-viewport {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
   }
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
